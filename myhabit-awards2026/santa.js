@@ -156,7 +156,10 @@
         cafe = cafe || CAFE24API.init({ client_id: C24_CLIENT_ID, version: '2026-09-01' });
         cafe.getEncryptedMemberId(C24_CLIENT_ID, function (err, res) {
           if (answered) return; answered = true; clearTimeout(to);
-          cb(!err && res && res.member_id ? res.member_id : null, err ? 'err' : (res && res.member_id ? '' : 'guest'));
+          // 비회원이면 카페24가 err 403 + "Only available when log in" 을 준다(12/1 실몰 확인) -> 로그인 안내로
+          var e403 = res && res.error && (res.error.code === 403 || /log ?in/i.test(res.error.message || ''));
+          if (!e403 && err) e403 = String(err) === '403';
+          cb(!err && res && res.member_id ? res.member_id : null, (e403 || (!err && !(res && res.member_id))) ? 'guest' : 'err');
         });
       } catch (e) { clearTimeout(to); if (tries++ < 30) return setTimeout(go, 300); answered = true; cb(null, 'err'); }
     })();

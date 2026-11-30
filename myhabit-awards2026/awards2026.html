@@ -46,6 +46,8 @@
 .mha .it.voted .vbtn{opacity:.45}
 .mha .it.mine .vbtn{opacity:1;background:#1F8A4C;color:#fff}
 .mha.nopct .it .pc,.mha.nopct .it .bar{visibility:hidden}
+.mha .drawnote{margin-top:22px;font-size:26px;font-weight:600;color:var(--cream);opacity:.9;letter-spacing:-.02em}
+.mha .drawnote b{color:#FFD43B;font-weight:800}
 .mha .more-rk{display:block;width:830px;height:72px;margin:0 auto;font-size:28px;font-weight:800;color:var(--red);background:var(--cream);border:0;border-radius:0;cursor:pointer;font-family:inherit}
 .mha-toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,30px);background:#fff;color:#141414;font:800 15px/1.4 Pretendard,'Malgun Gothic',sans-serif;border-radius:40px;padding:12px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:.35s;z-index:99980;white-space:nowrap;pointer-events:none}
 .mha-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -67,6 +69,7 @@
   <div class="left1" id="mha-left1"></div>
   <div class="arena" id="mha-arena"><img class="podimg" id="mha-pod" alt=""></div>
   <button class="more-rk" id="mha-more">다른 제품에 투표하기</button>
+  <div class="drawnote">투표하면 12/25 깜짝 선물 추첨 대상 <b>(20종 90만 원 상당)</b></div>
 </div>
 <script>
 (function () {
@@ -248,10 +251,13 @@
 .mhg .v{display:inline-block;margin:8px 0 2px;font-size:54px;font-weight:900;color:#FFD43B;letter-spacing:-.03em;line-height:1.15}
 .mhg .v small{font-size:.6em;font-weight:800;margin-left:4px}
 .mhg .n{font-size:20px;opacity:.65;margin-top:8px}
+.mhg .rule{display:inline-block;margin-top:44px;background:#FFFCED;color:#8C181B;font-size:28px;font-weight:800;padding:14px 34px;border-radius:999px;letter-spacing:-.02em}
+.mhg .rule small{font-size:.8em;font-weight:600;margin-left:6px}
 .mhg .d{font-size:30px;font-weight:500;opacity:.92;margin-top:6px;letter-spacing:-.02em}
 </style><div class="mhg-in" id="mhg-in">
   <div class="g"><div class="lb"><span>· 깜짝 선물 01 ·</span></div><div class="t">원픽 대전 후보 20종 전 제품</div><div class="v">90만 원<small>상당</small></div><div class="d">12월 25일 포춘쿠키 속 대박 선물</div><div class="n">*1박스씩 정가 기준</div></div>
   <div class="g"><div class="lb"><span>· 깜짝 선물 02 ·</span></div><div class="t">원픽 대전 BEST 1~3위 제품</div><div class="d">12월 25일 포춘쿠키 속 특별 선물</div></div>
+  <div class="rule">원픽 대전에 투표하면 누구나 추첨 대상!<small>(12/24까지)</small></div>
 </div></div>
 <script>
 (function () {

@@ -1,0 +1,240 @@
+<!--@layout(/layout/basic/layout.html)-->
+<!-- 12월 마이해빗 어워즈 (myhabit.shop/awards2026.html) — 원본 08_oneoff/2026-11/2026-11-25_어워즈_몰화면, 만들기 _몰적용본/만들기.mjs -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<div class="mh-awards" style="max-width:1000px;margin:0 auto;background:#8C181B"><img src="https://cdn.jsdelivr.net/gh/junhwi-prog/ploonie-reviews@6c52076/myhabit-awards2026/page_top.jpg" alt="12월 마이해빗 어워즈" style="display:block;width:100%">
+<!-- 12월 마이해빗 어워즈 투표 블록 (2026-11-25 딸깍이, 11/27 디자인팀 시안 모양으로 교체 — 옛 크림판 _versions/vote_block_1125_크림판.html)
+  페이지 = img/page_top.jpg + 이 블록 + img/page_bottom.jpg (시안 1000px 의 y3430~4510 자리를 이 블록이 그린다, _재료/make_vote_assets.py)
+  어워즈 페이지 안 투표 칸만. 위·아래 그림(디자인팀 시안)은 이 블록 앞뒤에 그대로 붙이면 된다.
+  모양은 11/19 시안(크림 바탕·선물상자 단상) 그대로 — 디자인팀 시안이 오면 색·글꼴만 맞춘다.
+  설계 폭 1000px(시안 원본과 같은 좌표)을 화면 폭에 맞춰 줄여 그린다(모바일·PC 공통).
+  서버: 순위 /api/rank(어제까지 누적 득표율, 매일 0시 집계) · 투표 /api/vote(회원 하루 1표, 바꾸기 없음) -->
+<div id="mha-vote" class="mha">
+<style>
+.mha{--red:#8C181B;--cream:#FFFCED;width:100%;overflow:hidden;background:#8C181B;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.mha *{box-sizing:border-box;margin:0;padding:0}
+.mha .mha-in{width:1000px;transform-origin:0 0;padding:14px 0 40px;position:relative;text-align:center;color:var(--cream);background-color:#8C181B;background-position:0 0;background-size:1000px auto;background-repeat:repeat-y}
+.mha .asof{font-size:22px;font-weight:500;opacity:.82;height:30px;line-height:30px}
+.mha .asof b{font-weight:800}
+.mha .left1{font-size:24px;font-weight:800;height:34px;line-height:34px}
+.mha .arena{position:relative;margin-top:70px;transition:height .5s} /* 1위 사진이 위 안내 글자를 안 가리게 */
+.mha .podimg{position:absolute;left:0;top:338px;width:1000px;height:264px;display:block}
+.mha .it{position:absolute;transition:transform 1s cubic-bezier(.6,0,.25,1),top 1s cubic-bezier(.6,0,.25,1),left 1s cubic-bezier(.6,0,.25,1),width 1s cubic-bezier(.6,0,.25,1),opacity .4s;z-index:2}
+.mha .it .rk,.mha .it .bar{display:none}
+.mha .it.pod{width:300px;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.mha .it.pod .im{order:3;margin-top:8px;height:190px;display:flex;align-items:flex-end;justify-content:center}
+.mha .it.pod .im img{max-height:186px;max-width:200px;filter:drop-shadow(0 12px 14px rgba(40,0,0,.45))}
+.mha .it.pod.r0 .im{height:226px}.mha .it.pod.r0 .im img{max-height:222px;max-width:230px}
+.mha .it.pod .nm{order:1;font-size:25px;font-weight:800;margin:10px 0 0;line-height:1.25;color:var(--cream);white-space:nowrap}
+.mha .it.pod .pc{order:2;font-size:30px;font-weight:800;color:var(--cream);letter-spacing:-.01em;line-height:1.3}
+.mha .vbtn{cursor:pointer;font-weight:800;user-select:none;-webkit-tap-highlight-color:transparent}
+.mha .it .vbtn{position:relative}.mha .it .vbtn::after{content:'';position:absolute;inset:-16px -12px} /* 모바일에선 버튼이 작아(약 43x21) 누르는 자리만 넓힘 */
+.mha .it.pod .vbtn{order:0;min-width:100px;padding:0 18px;height:48px;line-height:48px;border-radius:24px;background:#fff;color:var(--red);font-size:28px}
+.mha .it.row{width:830px;height:96px;background:#fff;box-shadow:0 4px 0 #DEBEBE;border-radius:24px;display:flex;align-items:center;gap:14px;padding:0 24px 0 34px;text-align:left;transform:none}
+.mha .it.row .rk{display:block;flex:0 0 auto;min-width:30px;font-size:30px;font-weight:800;color:var(--red)}
+.mha .it.row .im{display:none}
+.mha .it.row .nm{flex:1 1 auto;min-width:0;font-size:30px;font-weight:800;color:var(--red);white-space:nowrap}
+.mha .it.row .bar{display:block;flex:0 1 205px;min-width:110px;height:40px;background:#D7D7D7;border-radius:20px;overflow:hidden}
+.mha .it.row .bar b{display:block;height:100%;background:var(--red);border-radius:20px;transition:width 1s}
+.mha .it.row .pc{flex:0 0 86px;font-size:30px;font-weight:800;color:var(--red);text-align:right}
+.mha .it.row .vbtn{flex:0 0 auto;min-width:97px;padding:0 16px;height:52px;line-height:52px;text-align:center;border-radius:26px;background:var(--red);color:#fff;font-size:28px}
+.mha .it .mv{font-size:17px;font-weight:800;border-radius:20px;padding:2px 9px;opacity:0;transition:opacity .4s .9s;font-style:normal;vertical-align:4px;margin-left:6px}
+.mha .it.moved .mv{opacity:1}
+.mha .it .mv:empty{display:none}
+.mha .it.pod .mv{background:var(--cream);color:var(--red)}
+.mha .it.row .mv{background:#F3E3E3;color:var(--red)}
+.mha .it.dim{opacity:0;pointer-events:none}
+.mha .it.voted .vbtn{opacity:.45}
+.mha .it.mine .vbtn{opacity:1;background:#1F8A4C;color:#fff}
+.mha.nopct .it .pc,.mha.nopct .it .bar{visibility:hidden}
+.mha .more-rk{display:block;width:830px;height:72px;margin:0 auto;font-size:28px;font-weight:800;color:var(--red);background:var(--cream);border:0;border-radius:0;cursor:pointer;font-family:inherit}
+.mha-toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,30px);background:#fff;color:#141414;font:800 15px/1.4 Pretendard,'Malgun Gothic',sans-serif;border-radius:40px;padding:12px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:.35s;z-index:99980;white-space:nowrap;pointer-events:none}
+.mha-toast.on{opacity:1;transform:translate(-50%,0)}
+.mha-sheet{position:fixed;inset:0;background:rgba(20,6,8,.55);display:none;align-items:flex-end;justify-content:center;z-index:99985;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+.mha-sheet.on{display:flex}
+.mha-sheet .box{width:100%;max-width:480px;background:#fff;border-radius:22px 22px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));text-align:center;animation:mhaUp .3s ease-out both}
+@keyframes mhaUp{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.mha-sheet img{height:110px;display:block;margin:0 auto 12px}
+.mha-sheet .q{font-size:18px;font-weight:800;color:#141414;line-height:1.4}
+.mha-sheet .q b{color:#8C181B}
+.mha-sheet .s{font-size:13px;color:#888;margin:6px 0 18px}
+.mha-sheet .bt{display:flex;gap:8px}
+.mha-sheet button{flex:1;border:0;border-radius:12px;padding:15px 0;font:700 16px Pretendard,'Malgun Gothic',sans-serif;cursor:pointer}
+.mha-sheet .no{background:#F1EDE7;color:#7A6A58}.mha-sheet .yes{background:#8C181B;color:#fff}
+.mha-sheet .yes[disabled]{opacity:.6}
+</style>
+<div class="mha-in" id="mha-in">
+  <div class="asof" id="mha-asof">순위 불러오는 중</div>
+  <div class="left1" id="mha-left1"></div>
+  <div class="arena" id="mha-arena"><img class="podimg" id="mha-pod" alt=""></div>
+  <button class="more-rk" id="mha-more">다른 제품에 투표하기</button>
+</div>
+<script>
+(function () {
+  var API = window.MHA_API || 'https://myhabit-bf-lottery.netlify.app/api';
+  var C24_CLIENT_ID = 'c5vDwIhQJhsvOAjEClIyIB';
+  var IMG = window.MHA_IMG || 'https://cdn.jsdelivr.net/gh/junhwi-prog/ploonie-reviews@6c52076/myhabit-awards2026/';
+  var LOGIN_URL = '/member/login.html', START = '2026-12-01';
+  // 서버 lib/awards.mjs ITEMS 와 같은 순서·코드(순위를 못 받아도 이 순서로 보여 준다)
+  var ITEMS = [['hyeol','이지케어 혈당컷'],['prem','프리미엄 효소습관'],['ironp','츄어블 철분 프리미엄'],['iron','츄어블 철분'],['slim','슬림케어 다이어트'],
+    ['max','효소습관 맥스'],['plus','효소습관 플러스'],['burn','파라다이스그레인 버닝'],['pump','호박보리차'],['lemon','유기농 레몬즙'],['stop','스탑잇'],
+    ['coffee','공복엔 MCT 방탄커피'],['nmn','에버셀 NMN 파이토'],['fine','아임파인 식초'],['wild','와일드핏 다이어트워터'],['asabi','애사비 피즈 플랫피치'],
+    ['green','효소습관 맥스 그린바나나'],['boo','센시라인 부기컷'],['blue','NFC 유기농 블루베리'],['tomato','NFC 유기농 토마토']];
+  var NAME = {}; ITEMS.forEach(function (x) { NAME[x[0]] = x[1]; });
+  function josa(w) { var c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '을' : '를'; } // 받침 있으면 을
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('mha-vote'), inner = $('mha-in'), arena = $('mha-arena');
+  $('mha-pod').src = IMG + 'podium.jpg'; inner.style.backgroundImage = 'url(' + IMG + 'vote_bg.jpg)';
+  // 시안 좌표. 블록 맨 위 = 시안 y3430, 그 아래 상태 두 줄 HEAD. 단상 그림 y3846, 말풍선 바닥 1위 3835·2위 3882·3위 3936, 4위 줄 4162, 줄 간격 148
+  var OFF = 3430, HEAD = 78, LIST_TOP = 4162 - OFF, RH = 148, ROWH = 96;
+  // 11/27 사용자 '단상이랑 너무 떨어져 있다' → 제품을 상자 뚜껑 위에 앉힘(b = 상자 몸통 윗면 1위 3920·2위 3958·3위 4010 + 살짝 겹침)
+  // 같은 날 '너무 가까워서 리본이 안 보임' → 제품 바닥을 리본 꼭대기(1위 3871·2위 3909·3위 3958)에 맞춤
+  var LIFT = 24; // 같은 날 '좀만 더 위로' → 리본 위로 24px 띄움
+  var POD = [{ c: 50, b: 3871 - LIFT - OFF }, { c: 22.6, b: 3909 - LIFT - OFF }, { c: 77.3, b: 3958 - LIFT - OFF }];
+  var expanded = false, rank = null, now = [], prev = [], pct = {}, state = 'loading', token = null, cafe = null, mine = null;
+
+  // 720px 설계를 화면 폭에 맞춰 줄이기
+  function fit() { // 단상 칸 높이가 움직이는 중에도 목표 높이로 바로 잰다(움직임 끝을 기다리면 한 단계씩 늦게 맞춰짐)
+    var k = root.clientWidth / 1000, target = parseFloat(arena.style.height) || arena.offsetHeight;
+    inner.style.transform = 'scale(' + k + ')'; root.style.height = (inner.offsetHeight - arena.offsetHeight + target) * k + 'px';
+  }
+  window.addEventListener('resize', fit);
+
+  var els = {};
+  ITEMS.forEach(function (x) {
+    var d = document.createElement('div'); d.className = 'it';
+    d.innerHTML = '<div class="rk"></div><div class="im"><img src="' + IMG + x[0] + '.png" alt=""></div><div class="nm"><span>' + x[1] + '</span><em class="mv"></em></div><div class="bar"><b></b></div><div class="pc"></div><div class="vbtn">투표</div>';
+    d.querySelector('.vbtn').onclick = function () { ask(x[0]); };
+    arena.appendChild(d); els[x[0]] = d;
+  });
+
+  function layout(order, showMove, instant) {
+    var shown = expanded ? order.length : 5, top1 = pct[order[0]] || 0;
+    order.forEach(function (code, r) {
+      var d = els[code]; if (instant) d.style.transition = 'none';
+      d.classList.toggle('pod', r < 3); d.classList.toggle('row', r >= 3); d.classList.toggle('r0', r === 0); d.classList.toggle('dim', r >= shown);
+      if (r < 3) { d.style.left = POD[r].c + '%'; d.style.top = (POD[r].b - HEAD) + 'px'; } else { d.style.left = '85px'; d.style.top = (LIST_TOP - HEAD + (r - 3) * RH) + 'px'; }
+      d.querySelector('.rk').textContent = r + 1;
+      countTo(d.querySelector('.pc'), pct[code] || 0, instant);
+      d.querySelector('.bar b').style.width = (r >= 3 && top1 ? (pct[code] ? Math.max(8, pct[code] / top1 * 100) : 0) : 0) + '%'; // 1위 대비 길이
+      var dv = prev.indexOf(code) - r, mv = d.querySelector('.mv');
+      mv.textContent = showMove && dv ? (dv > 0 ? '▲' + dv : '▼' + (-dv)) : '';
+      d.classList.toggle('moved', !!(showMove && dv));
+      if (instant) { void d.offsetWidth; d.style.transition = ''; }
+    });
+    arena.style.height = (LIST_TOP - HEAD + (shown - 4) * RH + ROWH + 36) + 'px';
+    fit(); setTimeout(fit, 600);
+  }
+  function countTo(el, v, instant) {
+    var from = parseFloat(el.textContent) || 0;
+    if (instant) { el.textContent = v.toFixed(1) + '%'; return; }
+    var t0 = performance.now();
+    (function f(t) { var k = Math.min(1, (t - t0) / 1000); el.textContent = (from + (v - from) * k).toFixed(1) + '%'; if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+
+  var toastEl = document.createElement('div'); toastEl.className = 'mha-toast'; document.body.appendChild(toastEl);
+  function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.classList.remove('on'); }, 2600); }
+  function kst() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function md(d) { var x = new Date(d + 'T00:00:00Z'); return (x.getUTCMonth() + 1) + '.' + x.getUTCDate() + '(' + '일월화수목금토'[x.getUTCDay()] + ')'; }
+  function addDay(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
+
+  // ── 순위 ──
+  function loadRank() {
+    return fetch(API + '/rank').then(function (r) { return r.json(); }).then(function (j) { rank = j; }).catch(function () { rank = null; });
+  }
+  function applyRank() {
+    var list = rank && rank.list && rank.list.length ? rank.list : ITEMS.map(function (x, i) { return { code: x[0], rank: i + 1, pct: 0, move: 0 }; });
+    list = list.filter(function (x) { return NAME[x.code]; });
+    ITEMS.forEach(function (x) { if (!list.some(function (y) { return y.code === x[0]; })) list.push({ code: x[0], rank: 99, pct: 0, move: 0 }); });
+    now = list.map(function (x) { return x.code; });
+    list.forEach(function (x) { pct[x.code] = x.pct || 0; });
+    prev = list.slice().sort(function (a, b) { return (a.rank + (a.move || 0)) - (b.rank + (b.move || 0)) || a.rank - b.rank; }).map(function (x) { return x.code; });
+    var has = !!(rank && rank.voted);
+    root.classList.toggle('nopct', !has);
+    $('mha-asof').innerHTML = has ? md(addDay(rank.asOf, 1)) + ' 00시 집계 · <b>매일 자정 갱신</b>' : (kst() < START ? '<b>12월 1일 0시</b>에 투표가 열려요' : '첫 순위는 <b>내일 0시</b>에 공개돼요');
+    layout(has ? prev : now, false, true);
+    if (has) {
+      var played = false, io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { if (es[0].isIntersecting && !played) { played = true; setTimeout(function () { layout(now, true, false); }, 700); io.disconnect(); } }, { threshold: .3 }) : null;
+      if (io) io.observe(arena); else layout(now, true, true);
+    }
+  }
+
+  // ── 회원 ──
+  function memberToken(cb) {
+    var tries = 0, answered = false;
+    (function go() {
+      if (!window.CAFE24API || !window.CAPP_ASYNC_METHODS) { if (tries++ < 30) return setTimeout(go, 300); return cb(null); }
+      var to = setTimeout(function () { if (!answered) { answered = true; cb(null); } }, 8000);
+      try {
+        cafe = cafe || CAFE24API.init({ client_id: C24_CLIENT_ID, version: '2026-09-01' });
+        cafe.getEncryptedMemberId(C24_CLIENT_ID, function (err, res) { if (answered) return; answered = true; clearTimeout(to); cb(!err && res && res.member_id ? res.member_id : null); });
+      } catch (e) { clearTimeout(to); if (tries++ < 30) return setTimeout(go, 300); answered = true; cb(null); }
+    })();
+  }
+  function vapi(method, body) {
+    var url = API + '/vote' + (method === 'GET' ? '?token=' + encodeURIComponent(token) : '');
+    return fetch(url, method === 'GET' ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }, function () { return { s: r.status, j: {} }; }); });
+  }
+  function setVoted(code) {
+    mine = code; state = 'voted';
+    ITEMS.forEach(function (x) { var d = els[x[0]]; d.classList.add('voted'); d.classList.toggle('mine', x[0] === code); d.querySelector('.vbtn').textContent = x[0] === code ? '투표완료' : '투표'; });
+    $('mha-left1').textContent = '오늘은 ' + NAME[code] + '에 투표했어요 · 내일 0시에 또 투표할 수 있어요!';
+  }
+  function closedMsg(j) {
+    state = 'closed';
+    $('mha-left1').textContent = j && j.end && kst() > j.end ? '투표가 끝났어요. 참여해 주셔서 감사해요' : '12월 1일 0시에 투표가 열려요';
+  }
+  function checkMe() {
+    memberToken(function (t) {
+      token = t;
+      if (!t) { state = 'guest'; $('mha-left1').textContent = '로그인 후 투표할 수 있어요'; return; }
+      vapi('GET').then(function (o) {
+        if (o.s === 200 && o.j.voted) return setVoted(o.j.item);
+        if (o.s === 200) { state = 'ready'; $('mha-left1').textContent = '오늘의 1표가 남아 있어요'; return; }
+        if (o.s === 403) return closedMsg(o.j);
+        if (o.s === 401) { state = 'guest'; token = null; $('mha-left1').textContent = '로그인 후 투표할 수 있어요'; return; }
+        state = 'ready'; $('mha-left1').textContent = '오늘의 1표가 남아 있어요';
+      }).catch(function () { state = 'ready'; });
+    });
+  }
+
+  // ── 투표: 누르면 한 번 더 묻고(하루 1표·바꾸기 없음) 보낸다 ──
+  var sheet = document.createElement('div'); sheet.className = 'mha-sheet';
+  sheet.innerHTML = '<div class="box"><img id="mha-simg" alt=""><div class="q" id="mha-sq"></div><div class="s">하루 1표 · 투표한 뒤에는 바꿀 수 없어요</div><div class="bt"><button class="no" id="mha-sno">다시 고를게요</button><button class="yes" id="mha-syes">투표하기</button></div></div>';
+  document.body.appendChild(sheet);
+  var pick = null;
+  $('mha-sno').onclick = function () { sheet.classList.remove('on'); };
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.remove('on'); });
+  function ask(code) {
+    if (state === 'loading') return toast('잠시만요, 불러오는 중이에요');
+    if (state === 'guest') { location.href = LOGIN_URL + '?returnUrl=' + encodeURIComponent(location.pathname + location.search + '#mha-vote'); return; }
+    if (state === 'closed') return toast($('mha-left1').textContent);
+    if (state === 'voted') return toast('오늘은 이미 투표했어요. 내일 0시에 다시 할 수 있어요');
+    pick = code; $('mha-simg').src = IMG + code + '.png'; $('mha-sq').innerHTML = '<b>' + NAME[code] + '</b>' + josa(NAME[code]) + '<br>올해의 1등으로 뽑을까요?';
+    $('mha-syes').disabled = false; sheet.classList.add('on');
+  }
+  $('mha-syes').onclick = function () {
+    var b = this; b.disabled = true;
+    memberToken(function (t) { // 토큰은 오래 두면 만료될 수 있어 보낼 때 새로 받는다
+      if (t) token = t;
+      vapi('POST', { token: token, item: pick }).then(function (o) {
+        sheet.classList.remove('on');
+        if (o.s === 200 && o.j.voted) { setVoted(o.j.item); return toast(o.j.already ? '오늘은 이미 투표했어요' : '투표 완료! 순위는 매일 0시에 바뀌어요'); }
+        if (o.s === 403) { closedMsg(o.j); return toast($('mha-left1').textContent); }
+        if (o.s === 401) { state = 'guest'; return toast('로그인이 풀렸어요. 다시 로그인해 주세요'); }
+        if (o.s === 503) return toast('잠시 점검 중이에요. 조금 뒤에 다시 해 주세요');
+        toast('연결이 잠깐 끊겼어요. 다시 눌러 주세요');
+      }).catch(function () { sheet.classList.remove('on'); toast('연결이 잠깐 끊겼어요. 다시 눌러 주세요'); });
+    });
+  };
+
+  $('mha-more').onclick = function () { expanded = !expanded; this.textContent = expanded ? '접기' : '다른 제품에 투표하기'; layout(now, true, false); };
+  layout(ITEMS.map(function (x) { return x[0]; }), false, true); fit();
+  loadRank().then(applyRank);
+  checkMe();
+  if (location.hash === '#mha-vote') setTimeout(function () { root.scrollIntoView({ block: 'start' }); }, 300);
+})();
+</script>
+</div>
+
+<img src="https://cdn.jsdelivr.net/gh/junhwi-prog/ploonie-reviews@6c52076/myhabit-awards2026/page_bottom.jpg" alt="" style="display:block;width:100%"></div>

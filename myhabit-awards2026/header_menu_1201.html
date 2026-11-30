@@ -1,0 +1,28 @@
+<!-- 2026-10-27 상단 메뉴 11/1 0시 교체, 2026-11-30 12/1 0시 교체 추가 (카페24는 분류 표시를 예약할 수 없어 코드로)
+     넣는 곳: 스킨 skin55 /_idio/inc/header.html 의 header.css 불러오는 줄 바로 아래(메뉴보다 먼저 돌아야 깜빡임이 없다).
+     주의: 이 설명 안에 카페24 주석 명령(꺾쇠·느낌표·줄표로 여닫는 @css·@import 줄)을 그대로 적으면 주석이 일찍 닫혀 글자가 화면에 찍힌다(10/27 시험에서 발견).
+     동작: ~10/31 = '힘내, 시월'(226) / 11/1~11/30 = '블프 BEST'(228) + 신제품 칸 PC 3·모바일 4 / 12/1 0시~ = '12월 BEST'(231), 신제품 칸 원래대로.
+     전제: 관리자 분류 226·228·231 을 '표시함'으로 켜 두고 이 코드가 날짜에 맞춰 가린다.
+     시각은 손님 기기 시계 기준(메인 배너·깜짝특가 칸과 같음). 카페24 편집기가 역슬래시를 지우므로 쓰지 않는다. -->
+<style>
+  html:not(.mhbf-on) li[data-param="?cate_no=228"]{display:none !important}
+  html.mh1101 li[data-param="?cate_no=226"]{display:none !important}
+  html:not(.mhdec-on) li[data-param="?cate_no=231"]{display:none !important}
+  /* 모바일 위쪽 가로 메뉴(header.js 가 메뉴를 슬라이드로 복제, data-param 없음) — 주소로 고른다 */
+  html:not(.mhbf-on) .hd-mobile-menu .swiper-slide:has(> a[href$="cate_no=228"]){display:none !important}
+  html.mh1101 .hd-mobile-menu .swiper-slide:has(> a[href$="cate_no=226"]){display:none !important}
+  html:not(.mhdec-on) .hd-mobile-menu .swiper-slide:has(> a[href$="cate_no=231"]){display:none !important}
+  /* 신제품 칸(prdArea1): 블프 기간(11/1~11/30)만 모바일 4개·PC 3개, 더보기 숨김 */
+  html.mhbf-on .prdArea1 .prdList > li:nth-child(n+5){display:none !important}
+  html.mhbf-on .prdArea1 .typeMoreview{display:none !important}
+  @media (min-width:1024px){ html.mhbf-on .prdArea1 .prdList > li:nth-child(n+4){display:none !important} }
+</style>
+<script>
+(function () {
+  var sim = window.MHBF_SIM ? new Date(window.MHBF_SIM + '+09:00').getTime() : 0;  // 미리보기용
+  var t = sim || Date.now(), c = document.documentElement;
+  if (t >= new Date('2026-11-01T00:00:00+09:00').getTime()) c.className += ' mh1101';
+  if (t >= new Date('2026-12-01T00:00:00+09:00').getTime()) c.className += ' mhdec-on';
+  else if (t >= new Date('2026-11-01T00:00:00+09:00').getTime()) c.className += ' mhbf-on';
+})();
+</script>

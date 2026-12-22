@@ -1,0 +1,286 @@
+<!-- [포춘쿠키 블록 시작 12/22] 되돌리기 = 이 시작~끝 주석 사이를 page_bottom_a.jpg img 한 줄로 --><div class="mhf" id="mhf"><!-- 12/25 포춘쿠키 (12/8, v12 시안을 몰 블록으로). 어워즈 페이지의 page_bottom_a.jpg 자리(1000x1140)를 대신한다.
+  12/24까지 = 지금 그림(COMING SOON) 그대로 · 12/25 = 누르면 깨지는 쿠키 · 12/26부터 = 이 칸과 아래 깜짝 선물 칸(#mhg)을 숨김
+  서버 /api/fortune(회원 1인 1번, 명단에 있으면 당첨, 아니면 신년 쿠폰 4장). 시험: 주소에 ?fortunetest=1 → 날짜 상관없이 쿠키(서버는 시험 회원만 통과) --><style>
+.mhf{position:relative;width:100%;overflow:hidden;background:#8C181B}
+.mhf .st{position:absolute;left:0;top:0;width:1000px;height:1140px;transform-origin:0 0;background:0 0/100% 100% no-repeat;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.mhf .st.soon .lv{display:none}
+.mhf .hand{position:absolute;left:0;top:840px;width:1000px;height:290px;background:0 -840px/1000px 1140px no-repeat}
+.mhf .st.after .hand{display:none}
+.mhf .glow{position:absolute;left:500px;top:600px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.45),rgba(255,180,80,.12) 45%,transparent 68%);animation:mhfglow 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes mhfglow{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+.mhf .shd{position:absolute;left:500px;top:845px;width:380px;height:46px;margin-left:-190px;border-radius:50%;background:radial-gradient(ellipse,rgba(40,0,0,.45),transparent 70%);pointer-events:none}
+.mhf .ckw{position:absolute;left:0;top:0;width:1000px;height:1140px;pointer-events:none;perspective:1500px}
+.mhf .ckw img{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(40,0,0,.25))}
+.mhf .half{position:absolute;left:268px;top:325px;width:464px;height:535px;will-change:transform;transform-origin:206px 340px}
+.mhf .half i{position:absolute;inset:0;background:0 0/464px 535px no-repeat;filter:drop-shadow(0 10px 14px rgba(40,0,0,.22))}
+.mhf .hl i{clip-path:polygon(0 0,195px 0px,198px 70px,214px 100px,206px 130px,218px 160px,204px 190px,214px 220px,200px 250px,210px 280px,198px 310px,206px 335px,178px 380px,172px 460px,170px 535px,0 535px)}
+.mhf .hr i{clip-path:polygon(464px 0,195px 0px,198px 70px,214px 100px,206px 130px,218px 160px,204px 190px,214px 220px,200px 250px,210px 280px,198px 310px,206px 335px,178px 380px,172px 460px,170px 535px,464px 535px)}
+.mhf .op{opacity:0}
+.mhf .oL{left:179px;top:459px;width:288px;transform-origin:70% 90%}
+.mhf .oR{left:518px;top:341px;width:338px;transform-origin:30% 95%}
+.mhf .oS{left:393px;top:464px;width:253px;transform-origin:50% 55%;z-index:2}
+.mhf .st.after .op{opacity:1}.mhf .st.after .half{opacity:0}
+.mhf .idle{animation:mhfbob 2.4s ease-in-out infinite}
+@keyframes mhfbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
+.mhf .tap{position:absolute;left:250px;top:300px;width:500px;height:560px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mhf canvas{position:absolute;left:0;top:0;width:1000px;height:1140px;pointer-events:none}
+.mhf .again{display:none;position:absolute;left:50%;top:930px;transform:translateX(-50%);background:#FFFCED;color:#8C181B;font-weight:800;font-size:38px;border:0;border-radius:999px;padding:24px 52px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25);font-family:inherit}
+.mhf .st.after .again{display:block}
+.mhf .wait{display:none;position:absolute;left:0;right:0;top:960px;text-align:center;color:#FFFCED;font-size:30px;font-weight:700;opacity:.85}
+.mhf .st.busy .wait{display:block}
+/* 결과 창(산타 쿠폰 창 모양) — 화면 전체 위 */
+@font-face{font-family:'MhfPaper';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');font-weight:800 900}
+@font-face{font-family:'MhfPaper';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:400 700}
+@font-face{font-family:'MhfLatin';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');unicode-range:U+0041-005A,U+0061-007A}
+@font-face{font-family:'MhfGm';font-weight:700;src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+#mhf-res{position:fixed;inset:0;background:rgba(20,6,8,.66);display:none;align-items:center;justify-content:center;z-index:2147483000;opacity:0;transition:opacity .25s;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#mhf-res.on{display:flex}#mhf-res.vis{opacity:1}
+#mhf-res *{box-sizing:border-box}
+#mhf-res .card{position:relative;width:318px;max-width:calc(100vw - 32px);background:#8C181B 0 0/400px auto;border-radius:22px;padding:26px 18px 18px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+#mhf-res .card::before{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#fff 1px,transparent 1.4px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;-webkit-mask:linear-gradient(#000,transparent 40%);mask:linear-gradient(#000,transparent 40%)}
+#mhf-res .x{position:absolute;top:10px;right:12px;width:28px;height:28px;color:rgba(255,255,255,.85);font-size:26px;line-height:28px;cursor:pointer;z-index:2}
+#mhf-res .logo{height:14px;display:block;margin:0 auto 8px;position:relative}
+#mhf-res .hash{position:relative;color:#fff;font-family:Georgia,serif;font-style:italic;font-size:26px;font-weight:700;line-height:1.1}
+#mhf-res .chip{position:relative;color:#FFE14A;font-size:21px;font-weight:900;letter-spacing:-.03em;margin:4px 0 14px;font-family:MhfGm,Pretendard,sans-serif}
+#mhf-res .fortune,#mhf-res .tks,#mhf-res .gift,#mhf-res .ok,#mhf-res .foot{font-family:MhfLatin,MhfPaper,Pretendard,sans-serif}
+#mhf-res .fortune{position:relative;background:#FFFBF0;border-radius:12px;padding:12px 12px 11px;color:#4A2412;font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.03em}
+#mhf-res .fortune .lb{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#B8292E;margin-bottom:4px}
+#mhf-res .fortune b span{opacity:0;animation:mhffin .3s forwards}
+#mhf-res .tks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#mhf-res .tk{position:relative;background:#fff;border-radius:10px;padding:12px 8px 10px;text-align:center;opacity:0;transform:translateY(16px)}
+#mhf-res .tk.on,#mhf-res .gift.on{animation:mhftk .4s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes mhftk{to{opacity:1;transform:none}}
+#mhf-res .tk::before,#mhf-res .tk::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#8C181B}
+#mhf-res .tk::before{left:-7px}#mhf-res .tk::after{right:-7px}
+#mhf-res .tk .k{font-size:9px;font-weight:800;letter-spacing:.06em;color:#B8292E}
+#mhf-res .tk .am{font-size:26px;font-weight:900;color:#8C181B;letter-spacing:-.04em;line-height:1.15;margin-top:2px}
+#mhf-res .tk .am small{font-size:14px;margin-left:1px}
+#mhf-res .tk .cd{font-size:11px;color:#777;font-weight:600;border-top:1.5px dashed #F1C9CD;margin-top:7px;padding-top:6px}
+#mhf-res .gift{position:relative;background:#fff;border-radius:14px;margin-top:10px;padding:16px 12px 12px;opacity:0;transform:translateY(16px)}
+#mhf-res .gift .k{font-size:11px;font-weight:800;letter-spacing:.06em;color:#B8292E}
+#mhf-res .gift .t{font-size:22px;font-weight:900;color:#8C181B;letter-spacing:-.04em;margin-top:4px}
+#mhf-res .gift .s{font-size:14px;font-weight:800;color:#222;margin-top:2px}
+#mhf-res .gift .ims{display:flex;justify-content:center;margin:10px 0 2px}
+#mhf-res .gift .ims img{width:40px;height:48px;object-fit:contain;margin:0 -4px}
+#mhf-res .gift .ims.big img{width:70px;height:80px;margin:0 3px}
+#mhf-res .gift .ims b{align-self:center;font-size:13px;color:#8C181B;margin-left:8px}
+#mhf-res .gift .d{font-size:11.5px;color:#888;font-weight:600;line-height:1.5;border-top:2px dashed #F1C9CD;margin-top:8px;padding-top:8px}
+#mhf-res .ok{position:relative;display:block;width:100%;margin-top:12px;background:#610B0E;color:#fff;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:15px 0;cursor:pointer;opacity:0;text-decoration:none}
+#mhf-res .ok.on,#mhf-res .foot.on{animation:mhffin .3s forwards}
+#mhf-res .foot{position:relative;margin-top:12px;color:#FFE9A8;font-size:13px;font-weight:700;opacity:0}
+@keyframes mhffin{to{opacity:1}}
+.mhf-cf{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:2147483001;animation:mhfcf 1.3s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes mhfcf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+</style>
+<div class="st soon" id="mhf-st">
+  <div class="lv hand" id="mhf-hand"></div>
+  <div class="lv glow"></div>
+  <div class="lv shd"></div>
+  <div class="lv ckw idle" id="mhf-ckw"><img class="op oL" id="mhf-oL" alt=""><img class="op oR" id="mhf-oR" alt=""><img class="op oS" id="mhf-oS" alt=""><div class="half hl" id="mhf-hl"><i></i></div><div class="half hr" id="mhf-hr"><i></i></div></div>
+  <canvas class="lv" id="mhf-fx" width="1000" height="1140"></canvas>
+  <div class="lv tap" id="mhf-tap" role="button" aria-label="포춘쿠키 열기"></div>
+  <button class="lv again" id="mhf-again" type="button">내 선물 다시 보기</button>
+  <div class="lv wait">잠시만요…</div>
+</div></div>
+<script>
+(function () {
+  var root = document.getElementById('mhf'); if (!root) return;
+  var IMG = window.MHF_IMG || 'https://cdn.jsdelivr.net/gh/junhwi-prog/ploonie-reviews@944f52d/myhabit-fortune2026/';
+  var API = window.MHA_API || 'https://myhabit-bf-lottery.netlify.app/api';
+  var C24_CLIENT_ID = 'c5vDwIhQJhsvOAjEClIyIB';
+  var DAY = '2026-12-25';
+  // 당첨 02 그림 = 원픽 대전 BEST 1~3위 = 혈당컷·츄어블 철분·효소습관(12/15 사용자, 12/22 최종 순위로 다시 확인)
+  var BEST3 = window.MHF_BEST3 || ['hyeol', 'iron', 'prem']; // 12/14 순위: 1 혈당컷·2 츄어블 철분·3 프리미엄 효소습관
+  var P20 = ['hyeol', 'prem', 'max', 'green', 'iron', 'ironp', 'nmn', 'burn'];
+  var FORTUNES = ['2027년엔 작은 습관 하나가|큰 복이 되어 돌아올 거예요', '올해 미뤄 둔 일,|새해엔 술술 풀릴 거예요', '새해엔 반가운 소식이|먼저 찾아올 거예요', '당신의 꾸준함이|2027년의 행운이 될 거예요', '새해엔 웃을 일이|지금보다 두 배 많아질 거예요', '좋은 사람과 좋은 일이|함께 오는 한 해가 될 거예요']; // | = 줄 바꿈 자리(12/8 사용자: 끝말만 넘어가는 줄 바꿈 이상)
+  var $ = function (id) { return document.getElementById('mhf-' + id); };
+  var st = $('st');
+
+  var test = /[?&]fortunetest=1/.test(location.search);
+  if (test) try { sessionStorage.setItem('mh_fortune_test', '1'); } catch (e) {}
+  try { if (sessionStorage.getItem('mh_fortune_test') === '1') test = true; } catch (e) {}
+  var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  if (window.MHF_TODAY) today = window.MHF_TODAY; // 로컬 체험판 날짜 바꾸기용
+
+  function fit() { var k = root.clientWidth / 1000; st.style.transform = 'scale(' + k + ')'; root.style.height = 1140 * k + 'px'; }
+  fit(); window.addEventListener('resize', fit); setTimeout(fit, 800);
+
+  if (!test && today > DAY) { // 끝: 이 칸과 깜짝 선물 칸을 숨긴다
+    root.style.display = 'none';
+    var hideGift = function () { var g = document.getElementById('mhg'); if (g) g.style.display = 'none'; };
+    hideGift(); document.addEventListener('DOMContentLoaded', hideGift); return; // 깜짝 선물 칸은 이 블록 뒤에 있어 페이지가 다 읽힌 뒤 숨김
+  }
+  if (!test && today < DAY) { st.style.backgroundImage = 'url(' + IMG + 'page_bottom_a.jpg)'; return; } // COMING SOON 그대로
+
+  // ── 12/25: 살아 있는 쿠키
+  st.classList.remove('soon');
+  st.style.backgroundImage = 'url(' + IMG + 'bg_empty.jpg)';
+  $('hand').style.backgroundImage = 'url(' + IMG + 'ck_closed.jpg)';
+  $('oL').src = IMG + 'o_L.png'; $('oR').src = IMG + 'o_R.png'; $('oS').src = IMG + 'o_slip.png';
+  [].forEach.call(st.querySelectorAll('.half i'), function (i) { i.style.backgroundImage = 'url(' + IMG + 'closed.png)'; });
+  [IMG + 'bg_empty2.jpg', IMG + 'logo_white.png', IMG + 'vote_bg.jpg'].forEach(function (u) { new Image().src = u; });
+
+  // ── 회원 토큰(산타와 같은 방법)
+  var cafe = null, tokP = null;
+  function getToken() {
+    if (tokP) return tokP;
+    tokP = new Promise(function (res) {
+      var tries = 0, answered = false;
+      (function go() {
+        if (!window.CAFE24API || !window.CAPP_ASYNC_METHODS) { if (tries++ < 30) return setTimeout(go, 300); return res({ t: null, why: 'nosdk' }); }
+        try {
+          cafe = cafe || CAFE24API.init({ client_id: C24_CLIENT_ID, version: '2026-09-01' });
+          var to = setTimeout(function () { if (!answered) { answered = true; res({ t: null, why: 'err' }); } }, 6000);
+          cafe.getEncryptedMemberId(C24_CLIENT_ID, function (err, r) {
+            if (answered) return; answered = true; clearTimeout(to);
+            var e403 = r && r.error && (r.error.code === 403 || /log ?in/i.test(r.error.message || ''));
+            if (!e403 && err) e403 = String(err) === '403';
+            if (!err && r && r.member_id) return res({ t: r.member_id });
+            res({ t: null, why: (e403 || (!err && !(r && r.member_id))) ? 'guest' : 'err' });
+          });
+        } catch (e) { if (tries++ < 30) return setTimeout(go, 300); res({ t: null, why: 'nosdk' }); }
+      })();
+    });
+    tokP.then(function (o) { if (!o.t && o.why !== 'guest') tokP = null; }); // 실패면 다음에 다시 시도
+    return tokP;
+  }
+  function call(method, token) {
+    var opt = method === 'GET' ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) };
+    var url = API + '/fortune' + (method === 'GET' ? '?token=' + encodeURIComponent(token) : '');
+    return fetch(url, opt).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .catch(function () { return { s: 0, j: {} }; });
+  }
+
+  var result = null, busy = false;
+  // 이미 깬 회원이면 열린 쿠키로 시작
+  getToken().then(function (o) {
+    if (!o.t) return;
+    call('GET', o.t).then(function (r) { if (r.s === 200 && r.j.opened && !busy) { result = r.j; openStatic(); } });
+  });
+  function openStatic() { st.classList.add('after'); st.style.backgroundImage = 'url(' + IMG + 'bg_empty2.jpg)'; $('ckw').classList.remove('idle'); }
+
+  // ── 효과(부스러기·먼지)
+  var fx = $('fx'), g = fx.getContext('2d'), parts = [], raf = 0;
+  function burst(x, y, n) { for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.7, v = 4 + Math.random() * 6;
+    parts.push({ x: x + (Math.random() - .5) * 60, y: y + (Math.random() - .5) * 40, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, r: Math.random() * 6.28, vr: (Math.random() - .5) * .5, s: 5 + Math.random() * 8, life: 1, kind: 'crumb', c: ['#E7B468', '#D99A48', '#F2CD8A', '#C98838'][i % 4] }); } }
+  function dust(x, y, n) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.28, v = 1 + Math.random() * 3.5;
+    parts.push({ x: x + (Math.random() - .5) * 80, y: y + (Math.random() - .5) * 60, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.2, r: 0, vr: 0, s: 30 + Math.random() * 40, life: 1, kind: 'dust', c: '#FFF6E6' }); } }
+  function tick() {
+    g.clearRect(0, 0, 1000, 1140);
+    parts.forEach(function (p) {
+      p.vy += p.kind === 'crumb' ? .85 : -.02; if (p.kind === 'dust') p.s += 1.4; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.kind === 'crumb' && p.y > 868) { p.y = 868; p.vy *= -.32; p.vx *= .6; p.vr *= .5; p.life -= .06; }
+      p.life -= p.kind === 'dust' ? .018 : .006;
+      g.save(); g.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6)); g.translate(p.x, p.y); g.rotate(p.r);
+      if (p.kind === 'dust') { g.globalAlpha = Math.max(0, p.life) * .28; var gr = g.createRadialGradient(0, 0, 0, 0, 0, p.s); gr.addColorStop(0, p.c); gr.addColorStop(1, 'rgba(255,246,230,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, p.s, 0, 6.3); g.fill(); }
+      else { g.fillStyle = p.c; g.beginPath(); g.moveTo(-p.s / 2, -p.s / 3); g.lineTo(p.s / 2, -p.s / 2.4); g.lineTo(p.s / 2.6, p.s / 3); g.lineTo(-p.s / 2.4, p.s / 2.6); g.closePath(); g.fill(); }
+      g.restore();
+    });
+    parts = parts.filter(function (p) { return p.life > 0 && p.y < 1200; });
+    raf = parts.length ? requestAnimationFrame(tick) : 0;
+  }
+
+  // ── 소리(누른 뒤에만)
+  var AC = null; function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+  function noise(t0, dur, f, q, vol) { var c = ac(), n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    var s = c.createBufferSource(); s.buffer = b; var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; var gn = c.createGain(); gn.gain.value = vol;
+    s.connect(bp); bp.connect(gn); gn.connect(c.destination); s.start(c.currentTime + t0); }
+  function tone(t0, f, dur, vol) { var c = ac(), o = c.createOscillator(), gn = c.createGain(); o.type = 'sine'; o.frequency.value = f; gn.gain.setValueAtTime(0, c.currentTime + t0); gn.gain.linearRampToValueAtTime(vol, c.currentTime + t0 + .01); gn.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t0 + dur); o.connect(gn); gn.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05); }
+  function snd(k) { try {
+    if (k === 'crunch') { [0, .025, .05, .08, .12, .17].forEach(function (t, i) { noise(t, .07 + Math.random() * .05, 1800 + Math.random() * 2600, 1.2, .9 - i * .12); }); noise(0, .18, 500, .8, .5); }
+    if (k === 'chime') { tone(0, 1318.5, .6, .12); tone(.09, 1760, .7, .1); tone(.18, 2637, .8, .06); }
+  } catch (e) {} }
+
+  // ── 깨기
+  var W = $('ckw'), HL = $('hl'), HR = $('hr');
+  function crackAnim() {
+    W.classList.remove('idle'); W.style.transform = 'none';
+    var bend = 420;
+    HL.animate([{ transform: 'none' }, { transform: 'rotateZ(3.5deg) translateX(3px)' }], { duration: bend, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' });
+    HR.animate([{ transform: 'none' }, { transform: 'rotateZ(-3.5deg) translateX(-3px)' }], { duration: bend, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' });
+    W.animate([{ transform: 'scale(1)' }, { transform: 'scale(.985,1.01)' }], { duration: bend, fill: 'forwards' });
+    setTimeout(function () {
+      snd('crunch'); if (navigator.vibrate) try { navigator.vibrate(35); } catch (e) {}
+      W.animate([{ transform: 'scale(.985,1.01)' }, { transform: 'scale(1)' }], { duration: 120, fill: 'forwards' });
+      [HL, HR].forEach(function (h) { h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 70, fill: 'forwards' }); });
+      var sp = 'cubic-bezier(.12,.9,.25,1.12)';
+      $('oL').animate([{ opacity: 0, transform: 'translate(58px,-6px) rotate(9deg)' }, { opacity: 1, offset: .12 }, { opacity: 1, transform: 'translate(-5px,1px) rotate(-1.5deg)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 560, easing: sp, fill: 'forwards' });
+      $('oR').animate([{ opacity: 0, transform: 'translate(-58px,10px) rotate(-8deg)' }, { opacity: 1, offset: .12 }, { opacity: 1, transform: 'translate(5px,-1px) rotate(1.5deg)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 560, easing: sp, fill: 'forwards' });
+      $('oS').animate([{ opacity: 0, transform: 'scale(.35,.8)' }, { opacity: 1, transform: 'scale(1.04)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 110, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+      burst(500, 640, 14); dust(500, 600, 5); if (!raf) raf = requestAnimationFrame(tick);
+    }, bend);
+    return new Promise(function (r) { setTimeout(r, bend + 1050); });
+  }
+  function uncrack() { // 서버 실패 때 닫힌 쿠키로 되돌림
+    [W, HL, HR, $('oL'), $('oR'), $('oS')].forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
+    W.classList.add('idle'); st.classList.remove('after');
+  }
+  function slipPoint() { var r = st.getBoundingClientRect(), k = r.width / 1000; return { x: r.left + 520 * k, y: r.top + 548 * k }; }
+
+  $('tap').onclick = function () {
+    if (busy) return;
+    if (result) return show(result, null);
+    busy = true; try { ac().resume(); } catch (e) {}
+    st.classList.add('busy');
+    getToken().then(function (o) {
+      st.classList.remove('busy');
+      if (!o.t) { busy = false; return show(o.why === 'guest' ? { guest: true } : { err: 'sdk' }, null); }
+      var req = call('POST', o.t);
+      Promise.all([req, crackAnim()]).then(function (a) {
+        var r = a[0]; busy = false;
+        if (r.s === 200 && r.j.opened) { result = r.j; snd('chime'); openStatic(); return show(result, slipPoint()); }
+        uncrack();
+        if (r.s === 403 && r.j.error === 'closed') return show({ err: 'closed' }, null);
+        if (r.s === 401) { tokP = null; return show({ guest: true }, null); }
+        show({ err: 'retry' }, null);
+      });
+    });
+  };
+  $('again').onclick = function () { if (result) show(result, null); };
+
+  // ── 결과 창
+  var res = document.getElementById('mhf-res');
+  if (!res) { res = document.createElement('div'); res.id = 'mhf-res'; document.body.appendChild(res); }
+  res.onclick = function (e) { if (e.target === res) close(); };
+  function close() { res.classList.remove('vis'); setTimeout(function () { res.classList.remove('on'); }, 250); }
+  function typeText(el, txt) { var d = 0; txt.split('').forEach(function (ch) { if (ch === '|') return el.appendChild(document.createElement('br')); var s = document.createElement('span'); s.textContent = ch; s.style.animationDelay = d + 's'; d += .025; el.appendChild(s); }); return d; }
+  function won(n) { return Number(n).toLocaleString('ko-KR'); }
+  function man(n) { return (n / 10000) + '만 원 이상'; }
+  function show(o, from) {
+    var TOP = '<div class="x">&times;</div><img class="logo" src="' + IMG + 'logo_white.png" alt=""><div class="hash">Merry Christmas</div>';
+    var win = o.result === 'w1' || o.result === 'w2', h;
+    var login = '/member/login.html?returnUrl=' + encodeURIComponent(location.pathname + location.search);
+    if (o.guest) h = TOP + '<div class="chip">회원만 열 수 있어요</div><div class="fortune">로그인하면 바로<br>쿠키를 열 수 있어요</div><a class="ok on" href="' + login + '">로그인하기</a>';
+    else if (o.err) h = TOP + '<div class="chip">' + (o.err === 'closed' ? '12월 25일에 열려요' : '앗, 잠깐 문제가 생겼어요') + '</div><div class="fortune">' + (o.err === 'closed' ? '크리스마스 당일에<br>다시 와 주세요' : '잠시 뒤 쿠키를<br>다시 눌러 주세요') + '</div><button class="ok on" type="button">확인</button>';
+    else if (!win) h = TOP + '<div class="chip">크리스마스 선물이 도착했어요!</div><div class="fortune"><span class="lb">MY HABIT FORTUNE</span><b class="ft"></b></div>'
+      + '<div class="tks">' + (o.coupons || []).map(function (c) { return '<div class="tk"><div class="k">NEW YEAR</div><div class="am">' + won(c.amount) + '<small>원</small></div><div class="cd">' + man(c.min) + ' 구매 시</div></div>'; }).join('') + '</div>'
+      + '<a class="ok" href="/myshop/coupon/coupon.html">쿠폰함 보기</a><div class="foot">신년 쿠폰 4장 · 1월 1일 ~ 7일 사용 가능</div>';
+    else h = TOP + '<div class="chip">당첨을 축하드립니다!</div><div class="fortune"><span class="lb">MY HABIT FORTUNE</span><b class="ft"></b></div>'
+      + (o.result === 'w1'
+        ? '<div class="gift"><div class="k">SPECIAL GIFT 01</div><div class="t">원픽 대전 20종 전 제품</div><div class="s">90만 원 상당</div><div class="ims">' + P20.map(function (p) { return '<img src="' + IMG + 'p/' + p + '.png" alt="">'; }).join('') + '<b>+12</b></div>'
+        : '<div class="gift"><div class="k">SPECIAL GIFT 02</div><div class="t">원픽 대전 BEST 1~3위 제품</div><div class="s">한 박스씩</div><div class="ims big">' + BEST3.map(function (p) { return '<img src="' + IMG + 'p/' + p + '.png" alt="">'; }).join('') + '</div>')
+      + '<div class="d">1월 4일(월)부터 담당자가<br>배송지 확인을 위해 개별 연락드려요</div></div><button class="ok" type="button">확인</button><div class="foot">새해 복 많이 받으세요~!</div>';
+    res.innerHTML = '<div class="card" style="background-image:url(' + IMG + 'vote_bg.jpg)">' + h + '</div>';
+    res.classList.add('on'); requestAnimationFrame(function () { res.classList.add('vis'); });
+    res.querySelector('.x').onclick = close;
+    var okb = res.querySelector('button.ok'); if (okb) okb.onclick = close;
+    var card = res.querySelector('.card'), cr = card.getBoundingClientRect(), cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2, f = from || { x: cx, y: cy + 60 };
+    card.animate([{ transform: 'translate(' + (f.x - cx) + 'px,' + (f.y - cy) + 'px) scale(.12)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(0,0) scale(1.03)', offset: .75 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
+    if (o.guest || o.err) return;
+    var ft = res.querySelector('.ft');
+    setTimeout(function () {
+      var d = typeText(ft, win ? '2027년, 가장 큰 복이|먼저 도착했어요!' : FORTUNES[(o.fortune >= 0 ? o.fortune : 0) % FORTUNES.length]);
+      setTimeout(function () {
+        var tail = function () { res.querySelector('.ok').classList.add('on'); res.querySelector('.foot').classList.add('on'); };
+        if (win) { res.querySelector('.gift').classList.add('on'); confetti(); setTimeout(tail, 500); }
+        else { [].forEach.call(res.querySelectorAll('.tk'), function (c, i) { setTimeout(function () { c.classList.add('on'); }, i * 140); }); setTimeout(function () { confetti(); tail(); }, 4 * 140 + 200); }
+      }, d * 1000 + 150);
+    }, 560);
+  }
+  function confetti() { var C = ['#FFE14A', '#fff', '#2BB673', '#FF8FB1', '#5BC0FF'];
+    for (var i = 0; i < 50; i++) { var e = document.createElement('i'); e.className = 'mhf-cf'; e.style.left = '50%'; e.style.top = '38%'; e.style.background = C[i % C.length];
+      var a = Math.random() * Math.PI * 2, d = 100 + Math.random() * 140; e.style.setProperty('--dx', Math.cos(a) * d + 'px'); e.style.setProperty('--dy', (Math.sin(a) * d + 70) + 'px'); e.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      e.style.animationDelay = (Math.random() * .15) + 's'; document.body.appendChild(e); (function (x) { setTimeout(function () { x.remove(); }, 1600); })(e); } }
+})();
+</script><!-- [포춘쿠키 블록 끝] -->
